@@ -1,0 +1,143 @@
+# Music Source Separation Project - Complete Requirements
+# This file contains all dependencies needed for both frontend and backend
+
+# =============================================================================
+# BACKEND DEPENDENCIES (Python)
+# =============================================================================
+
+# Core FastAPI and server dependencies
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-multipart==0.0.6
+
+# AI/ML Dependencies for Music Source Separation
+# demucs
+# torch==2.0.1
+# torchaudio==2.0.2
+# numpy==1.26.4
+
+# File handling and async operations
+aiofiles==23.2.1
+
+# Authentication and security
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+
+# Configuration and environment
+python-dotenv==1.0.0
+
+# Data validation and HTTP client
+pydantic==2.5.0
+httpx==0.25.2
+
+# Google Drive API integration (for Colab automation)
+google-api-python-client
+google-auth-httplib2
+google-auth-oauthlib
+
+# Additional audio processing libraries
+librosa
+soundfile
+scipy
+
+# =============================================================================
+# MISSING DEPENDENCIES (Found in actual code usage)
+# =============================================================================
+
+# Core Python libraries used in the code
+# pathlib  # Built-in, but explicitly listed for clarity
+# json     # Built-in, but explicitly listed for clarity
+# os       # Built-in, but explicitly listed for clarity
+# time     # Built-in, but explicitly listed for clarity
+# datetime # Built-in, but explicitly listed for clarity
+# asyncio  # Built-in, but explicitly listed for clarity
+# subprocess # Built-in, but explicitly listed for clarity
+# shutil   # Built-in, but explicitly listed for clarity
+# uuid     # Built-in, but explicitly listed for clarity
+# io       # Built-in, but explicitly listed for clarity
+
+# Additional dependencies found in the codebase
+starlette  # FastAPI dependency (usually auto-installed)
+anyio      # Starlette dependency
+typing-extensions  # For type hints compatibility
+
+# Google Drive specific dependencies (from drive_separation.py)
+google-api-python-client
+google-auth-httplib2
+google-auth-oauthlib
+google-auth
+# google.oauth2.credentials
+# google_auth_oauthlib.flow
+# google.auth.transport.requests
+# googleapiclient.discovery
+# googleapiclient.http
+
+
+
+# Additional ML/Audio dependencies that might be needed
+scikit-learn  # Often used with audio processing
+matplotlib    # For audio visualization
+seaborn       # For data visualization
+pandas        # For data handling
+
+# Development and testing dependencies
+pytest        # For testing
+pytest-asyncio # For async testing
+black         # Code formatting
+flake8        # Linting
+mypy          # Type checking
+
+# Production dependencies
+gunicorn      # Production WSGI server
+redis         # For job queue (if using Redis backend)
+celery        # For background task processing
+
+# =============================================================================
+# FRONTEND DEPENDENCIES (Node.js - for reference)
+# =============================================================================
+# Note: Frontend dependencies are managed via package.json
+# Run 'npm install' to install frontend dependencies
+# 
+# Key frontend dependencies include:
+# - React 18.3.1
+# - TypeScript 5.8.3
+# - Vite 5.4.19
+# - Tailwind CSS 3.4.17
+# - shadcn/ui components
+# - React Router DOM 6.30.1
+# - TanStack Query 5.83.0
+# - Lucide React icons
+# - And many more UI components
+
+# =============================================================================
+# SYSTEM REQUIREMENTS
+# =============================================================================
+# 
+# Prerequisites:
+# 1. Python 3.8+ (recommended 3.9+)
+# 2. Node.js 16+ (recommended 18+)
+# 3. npm or yarn
+# 4. Git
+# 5. Google Cloud Console account (for Drive integration)
+# 6. Google Colab account (for AI processing)
+# 
+# Installation order:
+# 1. Clone repository: git clone <repo-url>
+# 2. Backend setup:
+#    - python -m venv venv
+#    - source venv/bin/activate (or venv\Scripts\activate on Windows)
+#    - pip install -r requirements.txt
+#    - python -c "import demucs; demucs.api.list_models()"  # Download model
+# 3. Frontend setup:
+#    - npm install
+# 4. Google Drive setup:
+#    - Create Google Cloud project
+#    - Enable Drive API
+#    - Create OAuth credentials
+#    - Download credentials.json to backend/
+#    - Create Drive folders and update folder IDs
+# 5. Run:
+#    - Backend: python backend/main.py
+#    - Frontend: npm run dev
+# 
+# Optional: Set up Google Colab automation for cloud processing
